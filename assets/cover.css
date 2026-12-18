@@ -1,0 +1,65 @@
+/* Cover page (the homepage). Full-screen crossfading slideshow with a per-photo tint. */
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; }
+.cover {
+  position: fixed; inset: 0;
+  font-family: var(--font-cover);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.cover .slides { position: absolute; inset: 0; }
+.cover .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
+.cover .slide.active { opacity: 1; }
+.cover .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover .scrim { position: absolute; inset: 0; opacity: .3; transition: background-color 1s ease-in-out; }
+.cover .content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 0 60px;
+}
+.cover h1 {
+  margin: 0;
+  font-size: 110px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.cover p {
+  margin: 20px auto 0;
+  width: 100%;
+  max-width: 720px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+.cover .button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 14px 17.36px 14px 20.16px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.cover .button:hover { background: #fff; color: #222; }
+.cover .social {
+  position: absolute; left: 50%; bottom: 40px;
+  width: 28px; height: 28px; margin-left: -14px;
+  color: #fff;
+}
+.cover .social svg { display: block; width: 28px; height: 28px; }
+
+/* Same breakpoints as the live cover page. On narrow phones site.js also shrinks the title to fit. */
+@media (max-width: 1020px) { .cover p { font-size: 18px; } }
+@media (max-width: 760px) { .cover p { font-size: 17px; } }
+@media (max-width: 600px) {
+  .cover .content { padding: 0 20px; }
+  .cover p { font-size: 16px; }
+  .cover .button { margin-top: 30px; }
+}

@@ -1,0 +1,317 @@
+/*
+ * philroberge.com — standalone stylesheet.
+ * Recreates the look of the Squarespace 7.0 "Wexley" site without any Squarespace code.
+ *
+ * Fonts: the live site uses Adobe Fonts (europa, brandon-grotesque, futura-pt), which
+ * Squarespace licenses only for sites it hosts. Each stack below lists the Adobe name first,
+ * so adding your own Adobe Fonts web project (one <link> in each page head) makes the
+ * originals take over. Until then, open-license look-alikes hosted with the site are used
+ * (Nunito Sans for Europa, Jost for Brandon Grotesque and Futura PT), each scaled with
+ * size-adjust so text is the same width as the original and wraps on the same lines.
+ */
+@font-face { font-family: "Europa Fallback"; src: url(fonts/nunito-sans-normal-latin.woff2) format("woff2");
+  font-weight: 200 349; font-style: normal; size-adjust: 97.4%; font-display: swap; }
+@font-face { font-family: "Europa Fallback"; src: url(fonts/nunito-sans-normal-latin.woff2) format("woff2");
+  font-weight: 350 650; font-style: normal; size-adjust: 95.5%; font-display: swap; }
+@font-face { font-family: "Europa Fallback"; src: url(fonts/nunito-sans-normal-latin.woff2) format("woff2");
+  font-weight: 651 1000; font-style: normal; size-adjust: 98.8%; font-display: swap; }
+@font-face { font-family: "Europa Fallback"; src: url(fonts/nunito-sans-italic-latin.woff2) format("woff2");
+  font-weight: 200 1000; font-style: italic; size-adjust: 97.4%; font-display: swap; }
+@font-face { font-family: "Brandon Fallback"; src: url(fonts/jost-normal-latin.woff2) format("woff2");
+  font-weight: 100 900; font-style: normal; size-adjust: 89.4%; font-display: swap; }
+@font-face { font-family: "Futura Fallback"; src: url(fonts/jost-normal-latin.woff2) format("woff2");
+  font-weight: 100 450; font-style: normal; size-adjust: 90.3%; font-display: swap; }
+@font-face { font-family: "Futura Fallback"; src: url(fonts/jost-normal-latin.woff2) format("woff2");
+  font-weight: 451 900; font-style: normal; size-adjust: 88.9%; font-display: swap; }
+:root {
+  --font-body: europa, "Europa Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-title: brandon-grotesque, "Brandon Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-cover: futura-pt, "Futura Fallback", "Helvetica Neue", Arial, sans-serif;
+  --text: #666;
+  --heading: #111;
+  --nav: #9c9c9c;
+  --tagline: #aaa;
+}
+
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+img { border: 0; }
+a { color: #000; }
+
+/* ---------- canvas + header ---------- */
+#canvasWrapper { overflow: hidden; }
+#canvas { padding: 20px; }
+#header { position: relative; }
+#logo { text-align: center; }
+h1.logo {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .0555556em;
+  color: var(--heading);
+}
+h1.logo a { color: inherit; text-decoration: none; }
+.logo-subtitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: .04em;
+  color: var(--tagline);
+  text-align: center;
+}
+#topNav { position: relative; height: 28px; text-align: center; }
+#topNav nav { display: inline; margin-right: -30px; font-weight: 400; letter-spacing: .06em; }
+#topNav ul { display: inline; margin: 0; padding: 0; list-style: none; }
+#topNav li { display: inline; margin-right: 30px; }
+#topNav a {
+  display: inline-block;
+  line-height: 28px;
+  color: var(--nav);
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: .06em;
+}
+#topNav a:hover, #topNav .active-link a { color: #000; }
+#backToThumbs { display: none; }
+
+/* mobile menu (shown under 800px) */
+#mobileMenuLink, #mobileNav { display: none; }
+
+/* ---------- page + layout grid ---------- */
+#page { position: relative; max-width: 1800px; margin: 10px auto 0; }
+.sqs-layout:after, .row:after { content: ""; display: table; clear: both; }
+.row { margin: 0 -17px; }
+.col { float: left; min-height: 1px; box-sizing: border-box; }
+.span-1 { width: 8.333333%; }  .span-2 { width: 16.666667%; } .span-3 { width: 25%; }
+.span-4 { width: 33.333333%; } .span-5 { width: 41.666667%; } .span-6 { width: 50%; }
+.span-7 { width: 58.333333%; } .span-8 { width: 66.666667%; } .span-9 { width: 75%; }
+.span-10 { width: 83.333333%; } .span-11 { width: 91.666667%; } .span-12 { width: 100%; }
+.block { position: relative; padding: 17px; }
+.row .block:first-child { padding-top: 0; }
+.row .block:first-child:last-child { padding-bottom: 0; }
+.block + .row .block:first-child, .row + .row .block:first-child { padding-top: 17px; }
+.block + .row .block:first-child:last-child, .row + .row .block:first-child:last-child { padding-bottom: 17px; }
+.sqs-layout > .row:first-child > .col:first-child > .block:not(:first-child):last-child,
+.block + .row .block:last-child, .row + .row:not(:last-child) .block:last-child { padding-bottom: 17px; }
+
+/* ---------- text blocks ---------- */
+.html-content h1, .html-content h2, .html-content h3 {
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.html-content h1 { font-size: 26px; margin: 26px 0 13px; }
+.html-content h2 { font-size: 20.8px; margin: 20.8px 0 10.4px; }
+.html-content h3 { font-size: 17px; margin: 17px 0 8.5px; }
+.html-content > :first-child { margin-top: 0; }
+.html-content > :last-child { margin-bottom: 0; }
+.html-content.not-found > :last-child { margin-bottom: 14px; }
+#mainContent.clear { display: flow-root; }  /* 404 text isn't a block on the live site */
+.html-content p { margin: 0 0 14px; }
+.html-content ul, .html-content ol { margin: 14px 0; padding-left: 40px; }
+.html-content ul[data-rte-list] { list-style: none; }
+.html-content ul[data-rte-list] li { list-style: none; }
+.html-content ul[data-rte-list] li > :first-child::before {
+  content: "•"; display: inline-block; width: 40px; margin-left: -40px; text-align: center;
+}
+.html-content li > p { margin: .5em 0; }
+.html-content a { color: #000; text-decoration: underline; }
+.html-content strong { font-weight: 700; }
+
+/* ---------- image blocks ---------- */
+.image-figure { margin: 0; }
+.image-frame { position: relative; overflow: hidden; }
+.image-frame img {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.image-caption { padding-top: 18px; }
+.image-caption p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.68;
+  letter-spacing: .04em;
+}
+
+/* page header layout above the main content */
+.page-header { margin-bottom: 30px; }
+
+/* ---------- contact form ---------- */
+.form-block form { font-size: 14px; }
+.form-block fieldset { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 0; padding: 0; border: 0; }
+.form-block legend { padding: 0; margin: 0; line-height: 17px; }
+.form-block .name-part { width: calc(50% - 5px); margin-top: 2px; }
+.form-block .caption { display: flex; align-items: baseline; gap: 4px; font-size: 12px; line-height: 15px; }
+.form-block .req { font-size: 12px; line-height: 12px; opacity: .7; }
+.form-block .field { margin-top: 18px; }
+.form-block .field:first-child { margin-top: 0; }
+.form-block .title { display: flex; align-items: baseline; gap: 7px; line-height: 17px; padding-bottom: 4px; }
+.form-block input[type=text], .form-block input[type=email], .form-block textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #000;
+  background: #fafafa;
+  border: 1px solid #a9a9a9;
+  border-radius: 0;
+}
+.form-block input[type=text], .form-block input[type=email] { height: 38px; }
+.form-block textarea { height: 100px; resize: vertical; }
+.form-block .check { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 16px; }
+.form-block .check input { width: 16px; height: 16px; margin: 0; }
+.form-block .button {
+  margin-top: 18px;
+  padding: 14px 35px;
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 20.5px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #272727;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.form-block .form-note { font-size: 12px; margin: 12px 0 0; }
+
+/* ---------- code / embed blocks ---------- */
+.code-block iframe { max-width: none; }
+
+/* ---------- gallery block (Portfolio page) ---------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding-bottom: 5px; }
+.gallery-grid a { display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #f4f4f4; }
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(246, 246, 246, .931);
+  display: none;
+}
+.lightbox.open { display: block; }
+.lightbox-stage { position: absolute; inset: 2%; display: flex; align-items: center; justify-content: center; }
+.lightbox-figure { position: relative; margin: 0; max-width: 100%; max-height: 100%; }
+.lightbox-figure img { display: block; max-width: 96vw; max-height: 96vh; }
+.lightbox-meta {
+  position: absolute; left: 0; right: -1px; bottom: -1px;
+  padding: 20px;
+  background: rgba(0, 0, 0, .7);
+  color: #fff;
+  text-align: left;
+}
+.lightbox-meta:empty { display: none; }
+.lightbox-meta .title { font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; margin-bottom: 10px; }
+.lightbox-meta .desc { font-size: 14px; line-height: 1.6; margin-top: 6px; }
+.lightbox-meta .desc p { margin: 0; }
+.lightbox button {
+  position: absolute; z-index: 2;
+  background: none; border: 0; padding: 0;
+  color: #ccc; font-family: var(--font-body); font-size: 26px; line-height: 1;
+  cursor: pointer;
+}
+.lightbox .lb-close { top: 2%; right: 2%; width: 24px; height: 24px; }
+.lightbox .lb-prev, .lightbox .lb-next { top: 50%; width: 44px; height: 44px; margin-top: -22px; opacity: 0; transition: opacity .2s; }
+.lightbox .lb-prev { left: 2%; }
+.lightbox .lb-next { right: 2%; }
+.lightbox:hover .lb-prev, .lightbox:hover .lb-next { opacity: 1; }
+.lightbox svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* ---------- Wexley gallery collection (portfolio bank unlinked) ---------- */
+/* Same as the template: centred rows of 210px-high thumbnails, 2px apart. */
+#thumbList { text-align: center; font-size: 0; line-height: 0; }
+#thumbList a { display: inline-block; vertical-align: top; height: 210px; margin: 0 2px 2px 0; overflow: hidden; }
+#thumbList img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.gallery-collection #page { margin-top: 0; }
+body.gallery-collection #footer { margin-top: 0; }
+#galleryWrapper { display: none; position: relative; }
+body.slideshow-view #thumbList, body.slideshow-view #topNav, body.slideshow-view #footer { display: none; }
+body.slideshow-view #galleryWrapper { display: block; }
+body.slideshow-view #backToThumbs {
+  display: block; position: fixed; top: 0; right: 0; width: 51px; height: 65px;
+  font-size: 20px; line-height: 65px; text-align: center; color: #666; cursor: pointer; text-decoration: none;
+}
+#slideshow { position: relative; }
+#slideshow .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s; }
+#slideshow .slide.active { opacity: 1; z-index: 1; }
+#slideshow .slide img { max-width: 100%; max-height: 100%; display: block; }
+#simpleControls { text-align: center; color: var(--nav); margin-top: 20px; line-height: 25px; }
+#simpleControls a { color: #000; text-decoration: none; cursor: pointer; }
+
+/* ---------- footer ---------- */
+#footer { margin-top: 10px; text-align: center; }
+#footer .footer-text p { margin: 0; }
+#socialLinks { margin-top: 17px; text-align: left; line-height: 25.2px; }
+#socialLinks a { display: inline-block; width: 16px; height: 16px; vertical-align: top; margin-top: 1px; color: #000; }
+#socialLinks svg { display: block; width: 16px; height: 16px; }
+
+/* ---------- 404 ---------- */
+.not-found p { margin: 0 0 14px; }
+.not-found ul { margin: 14px 0; padding-left: 40px; }
+
+/* ---------- small screens (Wexley switches at 800px) ---------- */
+@media only screen and (max-width: 800px) {
+  #canvasWrapper { overflow: visible; }
+  #header #topNav { display: none; }
+  #mobileMenuLink {
+    display: block;
+    padding: 15px 0;
+    text-align: center;
+  }
+  #mobileMenuLink a {
+    display: block; cursor: pointer;
+    font-size: 16px; font-weight: 400; letter-spacing: .06em; line-height: 25px;
+    color: var(--nav); text-decoration: none;
+  }
+  #mobileNav { background: #f0f0f0; margin: 0 0 15px; }
+  #mobileNav.open { display: block; }
+  #mobileNav.open + #mobileMenuLink { padding-top: 0; }
+  #mobileNav ul { margin: 0; padding: 1em 0; list-style: none; }
+  #mobileNav li { display: block; text-align: center; }
+  #mobileNav a {
+    color: rgba(156, 156, 156, .7);
+    font-size: 16px; line-height: 2.5em; font-weight: 400; letter-spacing: .06em;
+    text-decoration: none;
+  }
+  #mobileNav .active-link a, #mobileNav a:hover { color: var(--nav); }
+  #logo { margin-bottom: 10px; }
+
+  /* At 800px and below the template stacks columns and gives every block 17px all round. */
+  .col { float: none; width: 100% !important; }
+  .row .block, .row .block:first-child, .row .block:last-child, .row .block:first-child:last-child { padding: 17px; }
+  #footer .footer-text { padding: 17px 0; }
+
+  body.gallery-collection #thumbList { display: none; }
+  body.gallery-collection #galleryWrapper { display: block; }
+  body.gallery-collection #slideshow .slide { position: static; opacity: 1; display: block; margin: 0 4px 4px 0; }
+  body.gallery-collection #slideshow .slide img { width: 100%; height: auto; max-height: none; aspect-ratio: var(--ar); }
+  body.gallery-collection #logo { margin-bottom: 0; }
+  body.gallery-collection #simpleControls, body.gallery-collection #backToThumbs { display: none !important; }
+  body.gallery-collection #page { margin: 0; display: flow-root; }
+  body.gallery-collection #footer { margin-top: 20px; }
+}
+@media only screen and (max-width: 640px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0; margin-right: -5px; padding-bottom: 0; }
+}
