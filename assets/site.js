@@ -27,6 +27,36 @@
     });
   }
 
+  /* ---------- submenu (Science): click to open ---------- */
+  var folders = Array.prototype.slice.call(document.querySelectorAll("#topNav .folder, #mobileNav .folder"));
+  var setFolder = function (li, open) {
+    li.classList.toggle("open", open);
+    li.querySelector("button").setAttribute("aria-expanded", String(open));
+  };
+  var topFolders = folders.filter(function (li) { return li.closest("#topNav"); });
+  var closeTop = function (except) {
+    topFolders.forEach(function (li) { if (li !== except) setFolder(li, false); });
+  };
+  folders.forEach(function (li) {
+    li.querySelector("button").addEventListener("click", function () { setFolder(li, !li.classList.contains("open")); });
+    // On a phone, a Science page starts with its submenu already open.
+    if (li.closest("#mobileNav") && li.classList.contains("active-folder")) setFolder(li, true);
+  });
+  topFolders.forEach(function (li) {
+    li.addEventListener("focusout", function (e) { if (e.relatedTarget && !li.contains(e.relatedTarget)) setFolder(li, false); });
+  });
+  document.addEventListener("click", function (e) { closeTop(e.target.closest("#topNav .folder")); });
+  // A click inside an embedded app never reaches this page, but it does take focus away from it.
+  window.addEventListener("blur", function () { closeTop(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    topFolders.forEach(function (li) {
+      if (!li.classList.contains("open")) return;
+      setFolder(li, false);
+      li.querySelector("button").focus();
+    });
+  });
+
   /* ---------- Portfolio: grid gallery block + light lightbox ---------- */
   var grid = document.querySelector(".gallery-grid");
   var gridItems = readData("gallery-data");
