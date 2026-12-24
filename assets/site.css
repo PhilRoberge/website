@@ -172,6 +172,11 @@ h1.logo a { color: inherit; text-decoration: none; }
   letter-spacing: .04em;
 }
 
+/* science visuals inside the About text */
+.research-figure { margin: 18px 0 32px; }
+.research-figure a { display: block; }
+.research-figure img { display: block; width: 100%; height: auto; }
+
 /* page header layout above the main content */
 .page-header { margin-bottom: 30px; }
 
