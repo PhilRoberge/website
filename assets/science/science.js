@@ -247,7 +247,7 @@
     return Promise.resolve();
   }
 
-  var KINDS = { "castle": castle, "castle-map": castle, "castle-compare": castle, "tree-fate": treeFate, "redwood-compare": redwoodCompare, "alphaearth-compare": alphaearthCompare };
+  var KINDS = { "castle": castle, "tree-fate": treeFate, "redwood-compare": redwoodCompare, "alphaearth-compare": alphaearthCompare };
   function start() {
     document.querySelectorAll("[data-science]:not(.sci)").forEach(function (box) {
       var kind = box.getAttribute("data-science");

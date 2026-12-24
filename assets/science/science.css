@@ -1,6 +1,6 @@
 /* Mini science visuals: see science.js */
 [data-science] { position: relative; width: 100%; overflow: hidden; }
-[data-science="castle"], [data-science="castle-map"], [data-science="castle-compare"] { aspect-ratio: 78 / 69; }
+[data-science="castle"] { aspect-ratio: 78 / 69; }
 [data-science="tree-fate"] { aspect-ratio: 1; background: #3a3827; }
 [data-science="redwood-compare"] { aspect-ratio: 8 / 5; background: #dfe5dc; }
 [data-science="alphaearth-compare"] { aspect-ratio: 1000 / 731; background: #eff1f0; }
@@ -43,7 +43,7 @@ p + .science-figure { margin-top: 20px; }
 .sci-pause.is-paused::before { left: 11px; width: 0; height: 0; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
 
 /* drag sliders: layer A shows left of the divider, layer B right of it */
-.sci-castle, .sci-castle-map, .sci-castle-compare, .sci-redwood-compare, .sci-alphaearth-compare { --pos: 50%; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sci-castle, .sci-redwood-compare, .sci-alphaearth-compare { --pos: 50%; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sci-a { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .sci-b { clip-path: inset(0 0 0 var(--pos)); }
 .sci-over { pointer-events: none; }
@@ -72,7 +72,7 @@ p + .science-figure { margin-top: 20px; }
 .sci-keys b { display: block; margin-bottom: 4px; color: #111; }
 .sci-keys p { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
 .sci-keys ul { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 0; padding: 0; list-style: none; }
-.sci-keys li { margin: 0; padding: 0; white-space: nowrap; }
+.sci-keys li { margin: 0; padding: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
 .sci-keys li i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }
 .sci-ramp { display: block; height: 8px; margin-top: 5px; background: linear-gradient(90deg, #ffffcc, #ffeda0, #fed976, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #bd0026, #800026); }
 .sci-blue { background: linear-gradient(90deg, #e9f1ff, #4285f4 53%, #173b91); }
