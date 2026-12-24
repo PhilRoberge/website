@@ -172,10 +172,12 @@ h1.logo a { color: inherit; text-decoration: none; }
   letter-spacing: .04em;
 }
 
-/* science visuals inside the About text */
-.research-figure { margin: 18px 0 32px; }
-.research-figure a { display: block; }
-.research-figure img { display: block; width: 100%; height: auto; }
+/* science visuals on the About page (the interactive ones are in assets/science/) */
+.science-figure { margin: 0; }
+.science-figure img { display: block; width: 100%; height: auto; }
+.html-content .science-figure { margin: 18px 0 32px; }
+.science-figure .image-caption { padding-top: 14px; }
+.sci-key + p { margin-top: 8px; }
 
 /* page header layout above the main content */
 .page-header { margin-bottom: 30px; }

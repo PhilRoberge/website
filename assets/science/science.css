@@ -1,0 +1,56 @@
+/* Mini science visuals: see science.js */
+[data-science] { position: relative; width: 100%; overflow: hidden; }
+[data-science="castle-map"], [data-science="castle-compare"] { aspect-ratio: 78 / 69; }
+[data-science="tree-fate"] { aspect-ratio: 1; background: #3a3827; }
+[data-science="redwood-compare"] { aspect-ratio: 8 / 5; background: #dfe5dc; }
+.sci > canvas, .sci > img, .sci > svg { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; max-width: none; }
+
+/* trees turning green to red, on a loop */
+.sci-live { fill: #05f462; }
+.sci-dead { fill: #e0140e; }
+.sci-loop .sci-dead { opacity: 0; will-change: opacity; animation: sci-fate 6.5s ease-in-out infinite; animation-play-state: paused; }
+.sci-loop.sci-run .sci-dead { animation-play-state: running; }
+@keyframes sci-fate {
+  0%, 16% { opacity: 0; }
+  23% { opacity: 1; }
+  29% { opacity: 0; }
+  36% { opacity: 1; }
+  42% { opacity: 0; }
+  52%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.sci-pause {
+  position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); cursor: pointer; opacity: .75;
+}
+.sci-pause:hover, .sci-pause:focus-visible { opacity: 1; }
+.sci-pause::before {
+  content: ""; position: absolute; top: 9px; left: 10px; width: 2px; height: 10px;
+  border: solid #fff; border-width: 0 3px; box-sizing: content-box;
+}
+.sci-pause.is-paused::before { left: 11px; width: 0; height: 0; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
+
+/* drag sliders: layer A shows left of the divider, layer B right of it */
+.sci-castle-compare, .sci-redwood-compare { --pos: 50%; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sci-a { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.sci-b { clip-path: inset(0 0 0 var(--pos)); }
+.sci-redwood-compare > img { object-fit: cover; }
+.sci-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.sci-castle-compare .sci-line { background: #111; }
+.sci-line span { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+.sci-line span::before, .sci-line span::after { content: ""; position: absolute; top: 50%; border: 5px solid transparent; transform: translateY(-50%); }
+.sci-line span::before { left: 4px; border-right-color: #111; }
+.sci-line span::after { right: 4px; border-left-color: #111; }
+.sci-tag { position: absolute; top: 8px; padding: 0 7px; border-radius: 3px; background: rgba(0, 0, 0, .65); color: #fff; font-size: 11px; line-height: 20px; letter-spacing: .02em; pointer-events: none; }
+.sci-left { left: 8px; }
+.sci-right { right: 8px; }
+.sci > input[type="range"] { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.sci:has(input:focus-visible) { outline: 2px solid #111; outline-offset: 3px; }
+
+/* colour keys under a map */
+.sci-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 11px; line-height: 18px; letter-spacing: .02em; }
+.sci-key b { color: #111; }
+.sci-key span { white-space: nowrap; }
+.sci-key i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+.sci-ramp { display: flex; align-items: center; gap: 8px; }
+.sci-ramp i { width: 90px; height: 8px; margin: 0; background: linear-gradient(90deg, #ffffcc, #ffeda0, #fed976, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #bd0026, #800026); }
