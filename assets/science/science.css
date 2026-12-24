@@ -8,6 +8,8 @@
 
 /* a visual with its caption */
 .science-figure { margin: 0; }
+/* Squarespace adds space between a heading and a Code block that starts with text; take it back */
+.sqs-code-container > link + p { margin-top: -17px; }
 p + .science-figure { margin-top: 20px; }
 .science-figure + p { margin-top: 32px; }
 .science-figure figcaption { padding-top: 12px; }
@@ -72,7 +74,7 @@ p + .science-figure { margin-top: 20px; }
 .sci-keys b { display: block; margin-bottom: 4px; color: #111; }
 .sci-keys p { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
 .sci-keys ul { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 0; padding: 0; list-style: none; }
-.sci-keys li { margin: 0; padding: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
+#page .sci-keys li { margin: 0; padding: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; }
 .sci-keys li i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }
 .sci-ramp { display: block; height: 8px; margin-top: 5px; background: linear-gradient(90deg, #ffffcc, #ffeda0, #fed976, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #bd0026, #800026); }
 .sci-blue { background: linear-gradient(90deg, #e9f1ff, #4285f4 53%, #173b91); }
